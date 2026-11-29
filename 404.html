@@ -5,22 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Page introuvable | Rémi Benoist</title>
+<meta name="theme-color" content="#F1F1EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171716" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
-  :root { --paper:#F4F6F5; --ink:#17201C; --muted:#56625D; --accent:#1F6B5A; color-scheme: light; }
-  @media (prefers-color-scheme: dark) { :root { --paper:#101513; --ink:#E5ECE8; --muted:#9AA7A1; --accent:#7CCBB1; color-scheme: dark; } }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.6; }
-  main { max-width:36rem; margin:0 auto; padding:5rem 1.5rem; }
-  h1 { font-size:2rem; margin:0 0 1rem; }
-  p { color:var(--muted); }
-  a { color:var(--accent); }
+  /* Même feuille de dessin que la page d'accueil : module de 24 px (--u),
+     filets sur la trame, lignes de base posées sur le quadrillé. */
+  :root {
+    --u: 1.5rem;
+    --pad: calc(2 * var(--u));
+    --bg: #F1F1EE;
+    --ink: #141414;
+    --ink-hover: #363634;
+    --text: #383836;
+    --muted: #61615C;
+    --rail: #B4B4AE;
+    --grid: rgba(20, 20, 20, .05);
+    --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --cap: 0.698;
+    --lsb: 0.075;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171716;
+      --ink: #EDEDE9;
+      --ink-hover: #FFFFFF;
+      --text: #C8C8C3;
+      --muted: #9B9B95;
+      --rail: #4B4B47;
+      --grid: rgba(255, 255, 255, .05);
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: var(--u);
+    font-synthesis: none;
+  }
+  h1, p { margin: 0; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  .mark, .num, h1, .lead { position: relative; top: var(--bs, 1px); }
+
+  .frame {
+    --w: min(100% - 2 * var(--u), 48 * var(--u) + 1px);
+    position: relative;
+    width: var(--w);
+    margin: var(--u) auto;
+    border: solid var(--rail);
+    border-width: 1px 1px 0;
+  }
+  @supports (width: round(down, 1px, 1px)) {
+    .frame {
+      --w: calc(round(down, min(100% - 2 * var(--u), 48 * var(--u)), 2 * var(--u)) + 1px);
+      margin-left: round(down, calc((100% - var(--w)) / 2), 1px);
+      margin-right: 0;
+    }
+  }
+  .row { position: relative; padding-left: var(--pad); padding-right: var(--pad); }
+  .row::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    border-bottom: 1px solid var(--rail); pointer-events: none;
+  }
+  .paper {
+    background-image:
+      linear-gradient(to right, transparent calc(var(--u) - 1px), var(--grid) calc(var(--u) - 1px)),
+      linear-gradient(to bottom, transparent calc(var(--u) - 1px), var(--grid) calc(var(--u) - 1px));
+    background-size: var(--u) var(--u);
+  }
+
+  .bar { height: calc(3 * var(--u)); padding-top: var(--u); }
+  .mark {
+    display: inline-block;
+    margin-left: calc(var(--lsb) * -1em);
+    font-size: 1.375rem; font-weight: 600; letter-spacing: -0.04em;
+    text-decoration: none; --bs: -1px;
+  }
+
+  .hero { padding-top: calc(2 * var(--u)); padding-bottom: calc(3 * var(--u)); }
+  .num { display: block; font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); --bs: 7px; }
+  h1 {
+    margin-left: calc(var(--lsb) * -1em);
+    font-size: calc((2 * var(--u) - 1px) / var(--cap));
+    line-height: calc(3 * var(--u));
+    font-weight: 500; letter-spacing: -0.04em;
+    --bs: 12px;
+  }
+  .lead { margin-top: var(--u); max-width: calc(23 * var(--u)); font-size: 1.125rem; color: var(--text); --bs: 5px; }
+  .btn {
+    display: block;
+    width: calc(11 * var(--u) - 1px); height: calc(2 * var(--u) - 1px);
+    margin: var(--u) 0 1px;
+    line-height: calc(2 * var(--u) - 1px); text-align: center;
+    background: var(--ink); color: var(--bg);
+    font-weight: 500; text-decoration: none;
+    transition: background-color .15s ease;
+  }
+  .btn:hover { background: var(--ink-hover); }
+
+  @media (max-width: 815.98px) {
+    :root { --pad: var(--u); }
+    .frame { --w: min(100% - var(--u), 48 * var(--u) + 1px); margin-top: calc(var(--u) / 2); margin-bottom: calc(var(--u) / 2); }
+    @supports (width: round(down, 1px, 1px)) {
+      .frame { --w: calc(round(down, 100% - var(--u), var(--u)) + 1px); }
+    }
+    .btn { width: 100%; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Cette page n’existe pas</h1>
-  <p>Le lien est peut-être ancien ou mal recopié.</p>
-  <p><a href="/">Retourner sur la page de Rémi Benoist</a></p>
-</main>
+
+<div class="frame">
+  <header class="bar row">
+    <a class="mark" href="/" aria-label="Rémi Benoist, accueil">RB</a>
+  </header>
+  <main class="hero row paper">
+    <span class="num">Erreur 404</span>
+    <h1>Page introuvable</h1>
+    <p class="lead">Cette page n’existe pas. Le lien est peut-être ancien ou mal recopié.</p>
+    <a class="btn" href="/">Retourner à l’accueil</a>
+  </main>
+</div>
+
 </body>
 </html>
