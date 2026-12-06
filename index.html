@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rémi Benoist | Staff Analytics Engineer Freelance</title>
-<meta name="description" content="Rémi Benoist, Staff Analytics Engineer Freelance. Je construis des Data Platforms à l’ère de l’IA. Responsable de la transformation des données chez Optic 2000.">
+<meta name="description" content="Rémi Benoist, Staff Analytics Engineer freelance. Data Platform, modélisation, FinOps et agents IA pour rendre vos métiers autonomes.">
 <meta name="author" content="Rémi Benoist">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#F1F1EE" media="(prefers-color-scheme: light)">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Rémi Benoist">
 <meta property="og:title" content="Rémi Benoist, Staff Analytics Engineer Freelance">
-<meta property="og:description" content="Je construis des Data Platforms à l’ère de l’IA. Responsable de la transformation des données chez Optic 2000.">
+<meta property="og:description" content="Rémi Benoist, Staff Analytics Engineer freelance. Data Platform, modélisation, FinOps et agents IA pour rendre vos métiers autonomes.">
 <meta property="og:url" content="https://remibenoist.github.io/">
 <meta property="og:image" content="https://remibenoist.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -65,9 +65,9 @@
       "givenName": "Rémi",
       "familyName": "Benoist",
       "url": "https://remibenoist.github.io/",
-      "image": "https://remibenoist.github.io/remi-benoist.jpg",
+      "image": "https://remibenoist.github.io/images/remi_benoist.jpg",
       "jobTitle": "Staff Analytics Engineer Freelance",
-      "description": "Rémi Benoist est Staff Analytics Engineer Freelance. En mission chez Optic 2000 depuis février 2026, dans l’équipe de Paul Marcombes, il est responsable de la transformation des données et construit la Data Platform avec des agents IA.",
+      "description": "Rémi Benoist, Staff Analytics Engineer freelance. Data Platform, modélisation, FinOps et agents IA pour rendre vos métiers autonomes.",
       "knowsAbout": [
         "Analytics engineering",
         "Data Platform",
@@ -221,7 +221,7 @@
      ligne de base tombe au même endroit quelle que soit sa taille : à 18 px du
      haut de sa ligne hors quadrillé, exactement sur la trame dans le quadrillé.
      Décalages mesurés dans Chromium pour ces deux polices. */
-  .mark, .bar ul a, h1, .role, .pitch, .sub, .hook p, .hook figcaption,
+  .mark, .bar ul a, h1, .role, .pitch, .sub, .contact-cta p,
   .num, .lab h2, .news time, .news .when, .news h3, .news p, .news .type,
   .reco p, .reco li, .who, .what, .src, .bio p, .extra dt, .extra dd,
   .nomen dt, .nomen dd, .nomen div::before {
@@ -233,9 +233,9 @@
   .news h3 { --bs: -1px; }                                  /* 20 px */
   /* sur le quadrillé */
   h1 { --bs: 12px; }
-  .role, .hook p { --bs: 4px; }                             /* 20 px */
+  .role { --bs: 4px; }                             /* 20 px */
   .pitch { --bs: 5px; }                                     /* 18 px */
-  .hook figcaption { --bs: 7px; }                           /* mono 13 px */
+  .contact-cta p { --bs: 7px; }
 
   /* ---------- Cadre ---------- */
   .frame {
@@ -299,15 +299,9 @@
     white-space: nowrap;
   }
   .role { margin-top: var(--u); font-size: 1.25rem; color: var(--muted); }
+  .role em { font-style: italic; }
   .pitch { margin-top: var(--u); max-width: calc(23 * var(--u)); font-size: 1.125rem; color: var(--text); }
   .sub { max-width: calc(23 * var(--u)); color: var(--muted); --bs: 6px; }
-  .hook { position: relative; margin-top: var(--u); padding-left: calc(2 * var(--u)); }
-  .hook::before {
-    content: ""; position: absolute; left: 0; top: calc(0.75 * var(--u) - 1px);
-    width: var(--u); border-top: 1px solid var(--ink);
-  }
-  .hook p { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; }
-  .hook figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
   .btn {
     display: block;
     width: calc(11 * var(--u) - 1px); height: calc(2 * var(--u) - 1px);
@@ -318,6 +312,21 @@
     transition: background-color .15s ease;
   }
   .btn:hover { background: var(--ink-hover); }
+  .contact-cta { margin-top: var(--u); max-width: calc(23 * var(--u)); color: var(--text); }
+  .contact-cta p { color: var(--text); font-size: 1.125rem; font-weight: 400; line-height: var(--u); letter-spacing: normal; }
+  .contact-actions { display: flex; flex-wrap: nowrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .contact-cta .contact-actions { margin-top: 1.125rem; }
+  .contact-button {
+    display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.625rem;
+    padding: 0 1rem; border: 1px solid var(--ink); border-radius: 0; appearance: none; background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.9375rem; cursor: pointer;
+    font-weight: 600; text-decoration: none; transition: background-color .15s ease, color .15s ease, transform .15s ease;
+  }
+  .contact-button.primary { background: var(--ink); color: var(--bg); }
+  .contact-button:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
+  .contact-button.primary:hover { background: var(--ink-hover); }
+  .contact-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .contact-repeat > div:last-child { padding: calc(1.5 * var(--u)); border: 1px solid var(--ink); }
+  .contact-repeat p { color: var(--ink); font-size: 1.375rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
 
   /* La vue : photo, repères d'angle, traits d'axe */
   .view {
@@ -388,10 +397,11 @@
   .news blockquote p { color: var(--ink); font-weight: 500; }
 
   /* Recommandations */
-  .recos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: calc(100% + 1px); }
-  .reco { position: relative; display: flex; flex-direction: column; }
-  .reco:first-child { padding-right: var(--u); border-right: 1px solid var(--line); }
-  .reco:last-child { padding-left: var(--u); padding-right: 1px; }
+  .recos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: calc(100% + 1px); }
+  .reco { position: relative; display: flex; flex-direction: column; padding: 0 var(--u); }
+  .reco + .reco { border-left: 1px solid var(--line); }
+  .reco:first-child { padding-left: 0; }
+  .reco:last-child { padding-right: 1px; }
   .reco blockquote { color: var(--text); }
   .reco p + p, .reco ul + p { margin-top: var(--u); }
   .reco ul { margin-top: calc(var(--u) / 2); }
@@ -399,10 +409,32 @@
   .reco li + li { margin-top: calc(var(--u) / 2); }
   .reco li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
   .reco strong { font-weight: 600; color: var(--ink); }
-  .reco figcaption { margin-top: auto; padding-top: var(--u); }
+  .reco figcaption { display: flex; min-height: calc(4 * var(--u)); align-items: center; gap: calc(var(--u) / 2); margin-top: auto; padding-top: var(--u); }
+  .reco figcaption img { display: block; flex: 0 0 calc(2 * var(--u)); width: calc(2 * var(--u)); height: calc(2 * var(--u)); border: 1px solid var(--rail); border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.04); }
+  .reco figcaption .identity { display: block; min-width: 0; }
+  .reco-paul blockquote { display: flex; flex: 1; align-items: center; justify-content: center; text-align: center; }
+  .reco-paul blockquote p { color: var(--ink); font-size: 1.125rem; font-weight: 500; }
   .who { display: block; font-weight: 600; }
   .what { display: block; font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
   .src { margin-top: calc(2 * var(--u)); font-size: 0.875rem; color: var(--muted); }
+
+  /* Recommandations : cartes avec l’identité avant le texte */
+  .recos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--u); width: 100%; }
+  .reco, .reco:first-child, .reco:last-child {
+    padding: var(--u);
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 90%, var(--ink) 4%);
+  }
+  .reco figcaption {
+    order: -1;
+    min-height: 0;
+    margin: 0 0 var(--u);
+    padding: 0 0 calc(var(--u) / 2);
+    border-bottom: 1px solid var(--line);
+  }
+  .reco blockquote { flex: 1; }
+  .reco-paul blockquote { display: block; flex: 1; text-align: left; }
+  .reco-paul blockquote p { font-size: 1.125rem; }
 
   /* Qui est */
   .bio { max-width: calc(23 * var(--u)); }
@@ -493,9 +525,11 @@
     .ax { --len: calc(var(--u) / 2); -webkit-mask-image: none; mask-image: none; }
     .intro { margin-top: var(--u); }
     .role { font-size: 1rem; --bs: 6px; }
-    .hook { padding-left: var(--u); }
-    .hook::before { width: calc(var(--u) / 2); }
     .btn { width: 100%; }
+    .contact-cta { max-width: none; }
+    .contact-repeat > div:last-child { padding: var(--u); }
+    .contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .contact-button { width: 100%; min-height: 3.25rem; padding: 0 0.5rem; text-align: center; font-size: 0.875rem; }
 
     .sec { padding-top: calc(2 * var(--u)); padding-bottom: calc(3 * var(--u)); }
     .news li { grid-template-columns: minmax(0, 1fr) auto; }
@@ -504,13 +538,9 @@
     .news .item { grid-column: 1 / -1; grid-row: 2; }
 
     .recos { grid-template-columns: minmax(0, 1fr); width: 100%; }
-    .reco:first-child { padding: 0 0 calc(2 * var(--u)); border-right: 0; }
-    .reco:first-child::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .reco:last-child { padding: calc(2 * var(--u)) 0 0; }
-
+    .reco { padding: 0; border-left: 0; }
+    .reco + .reco { margin-top: 0; padding-top: var(--u); }
+    .reco-paul blockquote { flex: none; justify-content: flex-start; text-align: left; }
     .nomen-h, .nomen div { grid-template-columns: calc(2 * var(--u)) minmax(0, 1fr); }
     .nomen-h span:last-child { display: none; }
     .nomen dd { grid-column: 2; }
@@ -538,24 +568,26 @@
         <li><a href="#actualites">Actualités</a></li>
         <li><a href="#recommandations">Recommandations</a></li>
         <li><a href="#parcours">Parcours</a></li>
-        <li><a class="contact" href="https://www.linkedin.com/in/remi-benoist-data/" rel="me">Me contacter</a></li>
+        <li><a class="contact" href="#contact">Discutons de votre projet</a></li>
       </ul>
     </nav>
 
     <div class="hero row paper">
       <div class="intro">
         <h1>Rémi Benoist</h1>
-        <p class="role">Staff Analytics Engineer Freelance</p>
+        <p class="role"><em>Staff Analytics Engineer Freelance</em></p>
         <p class="pitch">Je construis des Data Platforms à l’ère de l’IA.</p>
         <p class="sub">En mission chez Optic 2000. Plus de 7&nbsp;ans d’expérience, des grands groupes aux scale-ups.</p>
-        <figure class="hook">
-          <blockquote lang="en"><p>“You’re a data-pain-killer!”</p></blockquote>
-          <figcaption>Paul Marcombes, ex-Head of Data de Nickel</figcaption>
-        </figure>
-        <a class="btn" href="https://www.linkedin.com/in/remi-benoist-data/" rel="me">Me contacter sur LinkedIn</a>
+        <div id="contact" class="contact-cta">
+          <p>Un projet data&nbsp;? Parlons-en, je réponds sous 24&nbsp;h.</p>
+          <div class="contact-actions">
+            <a class="contact-button primary" href="mailto:remibenoistdata@gmail.com">Me contacter par e-mail</a>
+            <a class="contact-button" href="https://www.linkedin.com/in/remi-benoist-data/" rel="me">Me contacter sur LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
       <div class="view">
-        <img src="remi-benoist.jpg" alt="Portrait de Rémi Benoist" width="239" height="287">
+        <img src="images/remi_benoist.jpg" alt="Portrait de Rémi Benoist" width="239" height="287">
         <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
         <span class="ax n"></span><span class="ax s"></span><span class="ax w"></span><span class="ax e"></span>
       </div>
@@ -619,8 +651,9 @@
               <p><strong>Un atout stratégique et humain pour toute organisation.</strong></p>
             </blockquote>
             <figcaption>
-              <span class="who">Fatima ID ABDELLAH - VALETTE</span>
-              <span class="what">Chief Data Officer, Nickel</span>
+              <img src="images/fatima_id_abdellah.jpg" alt="">
+              <span class="identity"><span class="who">Fatima ID ABDELLAH - VALETTE</span>
+              <span class="what">Chief Data Officer, Nickel</span></span>
             </figcaption>
           </figure>
           <figure class="reco">
@@ -630,8 +663,19 @@
               <p>Beyond the skills, Rémi is proactive, reliable, and genuinely cares about collective progress. <strong>A great asset to any data team.</strong></p>
             </blockquote>
             <figcaption>
-              <span class="who">Benjamin Tabet</span>
-              <span class="what">Lead Data, Nickel</span>
+              <img src="images/benjamin_tabet.jpg" alt="">
+              <span class="identity"><span class="who">Benjamin TABET</span>
+              <span class="what">Lead Data, Nickel</span></span>
+            </figcaption>
+          </figure>
+          <figure class="reco reco-paul">
+            <blockquote lang="en" cite="https://www.linkedin.com/in/paul-marcombes/">
+              <p><strong>You’re a data-pain-killer!</strong></p>
+            </blockquote>
+            <figcaption>
+              <img src="images/paul_marcombes.jpg" alt="">
+              <span class="identity"><span class="who">Paul MARCOMBES</span>
+              <span class="what">Head of Data Platform, Optic 2000</span></span>
             </figcaption>
           </figure>
         </div>
@@ -707,6 +751,17 @@
           <div><dt>Formation</dt><dd>ESTACA, école d’ingénieurs</dd></div>
           <div><dt>Stack</dt><dd>dbt, BigQuery, Snowflake, SQL, Python, Git, AWS, GCP</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section class="sec row contact-repeat" aria-labelledby="h-contact-bottom">
+      <div class="lab"><span class="num">05</span><h2 id="h-contact-bottom">Un projet data&nbsp;?</h2></div>
+      <div>
+        <p>Un projet data&nbsp;? Parlons-en, je réponds sous 24&nbsp;h.</p>
+        <div class="contact-actions">
+            <a class="contact-button primary" href="mailto:remibenoistdata@gmail.com">Me contacter par e-mail</a>
+            <a class="contact-button" href="https://www.linkedin.com/in/remi-benoist-data/" rel="me">Me contacter sur LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
       </div>
     </section>
 
