@@ -147,7 +147,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
   /* ------------------------------------------------------------------
      Feuille de dessin. Tout est posé sur un module de 24 px (--u).
@@ -528,8 +528,8 @@
     .btn { width: 100%; }
     .contact-cta { max-width: none; }
     .contact-repeat > div:last-child { padding: var(--u); }
-    .contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-    .contact-button { width: 100%; min-height: 3.25rem; padding: 0 0.5rem; text-align: center; font-size: 0.875rem; }
+    .contact-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .contact-button { width: 100%; min-height: 3.25rem; padding: 0 0.5rem; text-align: center; font-size: 0.875rem; white-space: nowrap; }
 
     .sec { padding-top: calc(2 * var(--u)); padding-bottom: calc(3 * var(--u)); }
     .news li { grid-template-columns: minmax(0, 1fr) auto; }
@@ -538,8 +538,6 @@
     .news .item { grid-column: 1 / -1; grid-row: 2; }
 
     .recos { grid-template-columns: minmax(0, 1fr); width: 100%; }
-    .reco { padding: 0; border-left: 0; }
-    .reco + .reco { margin-top: 0; padding-top: var(--u); }
     .reco-paul blockquote { flex: none; justify-content: flex-start; text-align: left; }
     .nomen-h, .nomen div { grid-template-columns: calc(2 * var(--u)) minmax(0, 1fr); }
     .nomen-h span:last-child { display: none; }
@@ -643,7 +641,7 @@
             <blockquote cite="https://www.linkedin.com/in/remi-benoist-data/">
               <p>Je recommande vivement Rémi B., Analytics Engineer chez Nickel, alliant <strong>expertise technique pointue et qualités humaines remarquables</strong>.</p>
               <ul>
-                <li><strong>Expertise technique&nbsp;:</strong> Maîtrise des pipelines data, SQL, Python et conception de modèles DBT performants et optimisés.</li>
+                <li><strong>Expertise technique&nbsp;:</strong> Maîtrise des pipelines data, SQL, Python et conception de modèles dbt performants et optimisés.</li>
                 <li><strong>Proactif et orienté résultats&nbsp;:</strong> Apporte des solutions créatives et efficaces, avec un impact concret sur les projets.</li>
                 <li><strong>Collaboration transversale&nbsp;:</strong> Excellente capacité à travailler avec les différents métiers, transformant leurs besoins en solutions data pertinentes.</li>
                 <li><strong>Qualités humaines et leadership&nbsp;:</strong> ouvert, curieux, disponible et volontaire, il excelle à animer la communauté data.</li>
@@ -759,9 +757,9 @@
       <div>
         <p>Un projet data&nbsp;? Parlons-en, je réponds sous 24&nbsp;h.</p>
         <div class="contact-actions">
-            <a class="contact-button primary" href="mailto:remibenoistdata@gmail.com">Me contacter par e-mail</a>
-            <a class="contact-button" href="https://www.linkedin.com/in/remi-benoist-data/" rel="me">Me contacter sur LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
+          <a class="contact-button primary" href="mailto:remibenoistdata@gmail.com">Me contacter par e-mail</a>
+          <a class="contact-button" href="https://www.linkedin.com/in/remi-benoist-data/" rel="me">Me contacter sur LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
